@@ -58,6 +58,13 @@ export const bookings = createStore<Booking[]>("bookings", () => [
   { id: "b10", roomId: "r3", title: "Product roadmap", date: "2025-06-06", start: "10:00", end: "11:30", attendees: 7, bookedByName: "Lena Ortiz", bookedByEmail: "lena.ortiz@example.com", status: "active" },
 ]);
 
+/** The sample admin account. Anyone who signs in with this email is an admin. */
+export const sampleAdmin = { name: "Alex Morgan", email: "alex.morgan@example.com" };
+
+export function roleForEmail(email: string): "admin" | "team" {
+  return email.toLowerCase() === sampleAdmin.email ? "admin" : "team";
+}
+
 /** Minutes after midnight for an HH:mm time. */
 export function toMinutes(time: string): number {
   const [hours, minutes] = time.split(":").map(Number);
